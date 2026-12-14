@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import React, { Suspense, useState, useRef, useEffect, useCallback, useMemo } from "react";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
@@ -504,5 +504,10 @@ export function HomePage({ eventsOverride, storedDataOverride }: HomePageProps =
 }
 
 export default function Home() {
-  return <HomePage />;
+  return (
+    // TODO: Cache Components adoption. Added to unblock the build: remove this boundary to re-trigger the error and review the documented options.
+    <Suspense fallback={<div className="flex-1 p-4 md:p-8 max-w-7xl mx-auto w-full" />}>
+      <HomePage />
+    </Suspense>
+  );
 }
